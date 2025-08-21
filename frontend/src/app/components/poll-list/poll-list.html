@@ -1,0 +1,25 @@
+<div class="container my-5">
+  <div class="row g-4">
+    <div class="col-md-6" *ngFor="let poll of polls; let i = index">
+      <div class="card shadow-sm p-3">
+        <h5 class="card-title text-center">{{ poll.question }}</h5>
+        
+        <div style="position: relative; height: 300px; width: 100%;">
+          <canvas [id]="'chart' + i"></canvas>
+        </div>
+        
+        <div class="d-flex justify-content-center gap-2 mt-3">
+          <a [routerLink]="['/polls', poll.id]" class="btn btn-outline-primary">
+            Votează / Detalii
+          </a>
+          <a [routerLink]="['/polls/edit', poll.id]" class="btn btn-outline-warning">
+            Editează
+          </a>
+          <button (click)="deletePoll(poll.id)" class="btn btn-outline-danger">
+            Șterge
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<div class="card p-4 mb-4">
+  <h4 class="card-title mb-3">Create New Poll</h4>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+  <div class="mb-3">
+    <label class="form-label">Question</label>
+    <input
+      type="text"
+      class="form-control"
+      formControlName="question"
+      placeholder="Enter your question…" />
+    <div
+      *ngIf="form.get('question')?.invalid && form.get('question')?.touched"
+      class="text-danger small">
+      Question is required.
+    </div>
+  </div>
+
+  <!-- AICI ADAUGI WRAPPER-UL -->
+  <div formArrayName="options">
+    <div class="mb-3" *ngFor="let ctrl of options.controls; let i = index">
+      <label class="form-label">Option {{ i + 1 }}</label>
+      <div class="input-group">
+        <input
+          type="text"
+          class="form-control"
+          [formControlName]="i"
+          placeholder="Option text…" />
+        <button
+          type="button"
+          class="btn btn-outline-danger"
+          (click)="removeOption(i)"
+          title="Remove option"
+          *ngIf="options.length > 2">
+          &times;
+        </button>
+      </div>
+      <div *ngIf="ctrl.invalid && ctrl.touched" class="text-danger small">
+        Option text is required.
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="btn btn-sm btn-secondary mb-3" (click)="addOption()">
+    + Add Option
+  </button>
+
+  <div>
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="form.invalid">
+      Create Poll
+    </button>
+    <a routerLink="/polls" class="btn btn-outline-secondary ms-2">
+      Cancel
+    </a>
+  </div>
+</form>
+
+</div>

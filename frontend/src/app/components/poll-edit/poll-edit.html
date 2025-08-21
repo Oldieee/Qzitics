@@ -1,0 +1,40 @@
+<div class="container my-5" *ngIf="!loading; else loadingTpl">
+  <div class="card p-4 mx-auto" style="max-width: 600px;">
+    <h4 class="mb-3">Editează Poll</h4>
+
+    <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="mb-3">
+        <label for="question" class="form-label">Întrebare</label>
+        <input id="question" type="text" class="form-control" formControlName="question" />
+        <div *ngIf="form.get('question')?.touched && form.get('question')?.invalid" class="text-danger small">
+          Întrebarea este obligatorie.
+        </div>
+      </div>
+
+      <div formArrayName="options">
+        <div *ngFor="let option of options.controls; let i = index" class="mb-3 d-flex align-items-center">
+          <input
+            [formControlName]="i"
+            type="text"
+            class="form-control"
+            placeholder="Text opțiune"
+          />
+          <button type="button" class="btn btn-outline-danger ms-2" (click)="removeOption(i)" *ngIf="options.length > 2">
+            &times;
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-secondary mb-3" (click)="addOption()">+ Adaugă opțiune</button>
+      <button type="submit" class="btn btn-primary w-100" [disabled]="form.invalid">Salvează modificările</button>
+    </form>
+  </div>
+</div>
+
+<ng-template #loadingTpl>
+  <div class="d-flex justify-content-center my-5">
+    <div class="spinner-border text-primary" role="status"></div>
+  </div>
+</ng-template>

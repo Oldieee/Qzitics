@@ -1,0 +1,105 @@
+/* Import fontul Poppins */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+/* Reset și stil global body + fundal */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  color: black;
+
+  /* Fundal fix full ecran */
+  background-image: url('./app/assets/fundal.jpg');
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-attachment: fixed;
+  background-size: cover;
+  overflow-x: hidden;
+  /* Pentru compatibilitate maximă */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+/* Overlay alb semi-transparent peste fundal pentru lizibilitate text */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Container general cu fundal alb translucid */
+.container {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  padding: 26px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  max-width: 900px;
+  margin: 40px auto;
+  color: black;
+}
+
+/* Footer fixat jos */
+.app-footer-fixed {
+  font-family: 'Poppins', sans-serif;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 140px;
+  z-index: 1030;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.3);
+}
+
+/* Padding în conținut să nu fie acoperit */
+.content {
+  padding-bottom: 60px;
+}
+
+
+/* Padding pentru conținut să nu fie acoperit de footer */
+.main-content {
+  padding-bottom: 100px;
+}
+
+/* Butoane personalizate (exemplu) */
+.btn-primary {
+  
+  background-color: #457B9D;
+  border-color: #457B9D;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    color:black;
+    background-color: #365f7a;
+    border-color: #365f7a;
+  }
+}
+
+/* Navbar transparent cu tranziție la scroll (dacă implementezi) */
+.navbar {
+  color: black;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+   height: 160px;
+}
+
+.bg-transparent {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+.bg-light {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.navbar-light .nav-link {
+  color: black !important;
+}
+

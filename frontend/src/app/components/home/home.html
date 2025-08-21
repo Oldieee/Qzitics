@@ -1,0 +1,52 @@
+<div class="container my-5">
+  <!-- DESCRIEREA SITE-ULUI -->
+  <div class="text-center mb-5">
+    <h1 class="fw-bold">QZtics</h1>
+    <p class="lead">
+      Creează poll-uri, votează și vizualizează rezultatele în timp real.<br />
+      Platforma ideală pentru sondaje rapide și interactive.
+    </p>
+  </div>
+
+  <!-- CAROUSEL CU POLL-URI -->
+  <div id="pollCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+    <div class="carousel-inner">
+
+      <!-- Poll Item -->
+      <div
+        class="carousel-item"
+        *ngFor="let poll of polls; let i = index"
+        [class.active]="i === 0"
+      >
+        <div class="card mx-auto p-3" style="max-width: 600px;">
+          <div class="card-body text-center">
+            <!-- Întrebare Poll -->
+            <h5 class="card-title mb-3">{{ poll.question }}</h5>
+
+            <!-- Chart -->
+            <div style="height: 300px; width: 300px; margin: 0 auto;">
+              <canvas id="chart-{{ i }}"></canvas>
+            </div>
+
+            <!-- Buton Votează -->
+            <a [routerLink]="['/polls', poll.id]" class="btn btn-primary mt-4">
+              Votează Acum
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- /Poll Item -->
+
+    </div>
+
+    <!-- Navigare Carousel -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#pollCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#pollCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>

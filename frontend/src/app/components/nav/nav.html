@@ -1,0 +1,49 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <!-- Brand / Logo -->
+    <a class="navbar-brand fw-bold" routerLink="/">QZtics</a>
+
+    <!-- Hamburger toggle pentru mobil -->
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarSupportedContent"
+      aria-controls="navbarSupportedContent"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Meniul propriu-zis -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/polls" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+            Polls
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/polls/create" routerLinkActive="active">
+            Create Poll
+          </a>
+        </li>
+      </ul>
+
+      <!-- Login / Register -->
+      <ul class="navbar-nav mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/login" routerLinkActive="active">
+            Login
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/register" routerLinkActive="active">
+            Register
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>

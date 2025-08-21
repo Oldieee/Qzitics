@@ -1,0 +1,81 @@
+<div class="container my-5 d-flex justify-content-center">
+  <div class="card shadow p-4" style="width: 100%; max-width: 600px;">
+
+    <!-- 🔙 BACK BUTTON -->
+    <div class="text-start mb-3">
+      <button class="btn btn-secondary" (click)="goBack()">&larr; Înapoi la Poll-uri</button>
+    </div>
+
+    <!-- Afișare întrebare -->
+    <h2 class="mb-4 text-center" *ngIf="poll">{{ poll.question }}</h2>
+
+    <!-- Loader dacă poll nu e încărcat -->
+    <div *ngIf="!poll" class="d-flex justify-content-center my-5">
+      <div class="spinner-border text-primary" role="status">
+        <span class="visually-hidden">Se încarcă...</span>
+      </div>
+    </div>
+
+    <!-- FORMULAR VOT -->
+    <form *ngIf="poll && !pollVoted" [formGroup]="voteForm" (ngSubmit)="submitVote()">
+      <div class="list-group mb-4">
+        <div *ngFor="let option of poll.options; let i = index" class="list-group-item">
+          <input
+            type="radio"
+            [value]="i"
+            formControlName="selectedOptionId"
+            class="form-check-input me-2"
+            [id]="'option' + i"
+          />
+          <label [for]="'option' + i" class="form-check-label">
+            {{ option.optionText }}
+          </label>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button type="submit" class="btn btn-success" [disabled]="voteForm.invalid">
+          Votează
+        </button>
+      </div>
+    </form>
+
+    <!-- CHART -->
+    <div *ngIf="pollVoted">
+      <div class="text-center mb-3">
+        <button class="btn btn-outline-primary" (click)="toggleChartType()">
+          Schimbă în {{ chartType === 'pie' ? 'Bar' : 'Pie' }}
+        </button>
+      </div>
+
+      <div style="position: relative; height: 400px; width: 100%;">
+        <canvas #chartCanvas></canvas>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- TOAST SUCCES -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index: 1055">
+  <div
+    class="toast align-items-center text-bg-success border-0"
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
+    #voteSuccessToast
+    data-bs-delay="500" data-bs-autohide="true"
+  >
+    <div class="d-flex">
+      <div class="toast-body">
+        ✅ Votul tău a fost înregistrat cu succes!
+      </div>
+      <button
+        type="button"
+        class="btn-close btn-close-white me-2 m-auto"
+        data-bs-dismiss="toast"
+        aria-label="Close"
+      ></button>
+    </div>
+  </div>
+</div>
